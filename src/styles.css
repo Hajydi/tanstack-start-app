@@ -1,0 +1,131 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 16px);
+  --radius-4xl: calc(var(--radius) + 24px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+}
+
+:root {
+  --radius: 1rem;
+
+  /* Brand: deep forest green + lime accent on warm off-white */
+  --background: oklch(0.985 0.005 95);
+  --foreground: oklch(0.18 0.02 160);
+  --ink: oklch(0.12 0.015 160);
+  --surface: oklch(0.97 0.008 95);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.02 160);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.02 160);
+
+  /* Primary: deep forest green #0B3B2E */
+  --primary: oklch(0.32 0.055 165);
+  --primary-foreground: oklch(0.98 0.01 110);
+
+  --secondary: oklch(0.95 0.01 160);
+  --secondary-foreground: oklch(0.2 0.02 160);
+
+  --muted: oklch(0.95 0.008 95);
+  --muted-foreground: oklch(0.48 0.015 160);
+
+  /* Accent: vivid lime #C6F26B */
+  --accent: oklch(0.92 0.18 125);
+  --accent-foreground: oklch(0.18 0.05 160);
+
+  --destructive: oklch(0.58 0.22 27);
+  --destructive-foreground: oklch(0.98 0 0);
+
+  --border: oklch(0.9 0.008 160);
+  --input: oklch(0.92 0.008 160);
+  --ring: oklch(0.32 0.055 165);
+}
+
+.dark {
+  --background: oklch(0.12 0.015 160);
+  --foreground: oklch(0.97 0.008 95);
+  --ink: oklch(0.98 0.008 95);
+  --surface: oklch(0.16 0.018 160);
+  --card: oklch(0.18 0.02 160);
+  --card-foreground: oklch(0.97 0.008 95);
+  --popover: oklch(0.18 0.02 160);
+  --popover-foreground: oklch(0.97 0.008 95);
+  --primary: oklch(0.92 0.18 125);
+  --primary-foreground: oklch(0.18 0.05 160);
+  --secondary: oklch(0.22 0.02 160);
+  --secondary-foreground: oklch(0.97 0.008 95);
+  --muted: oklch(0.22 0.02 160);
+  --muted-foreground: oklch(0.7 0.015 160);
+  --accent: oklch(0.92 0.18 125);
+  --accent-foreground: oklch(0.18 0.05 160);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.92 0.18 125);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    font-weight: 400;
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  max-width: 80rem;
+  @media (min-width: 768px) { padding-inline: 2rem; }
+}
+
+@utility text-balance { text-wrap: balance; }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee { animation: marquee 40s linear infinite; }
